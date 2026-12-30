@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Keep .terraform.lock.hcl tracked for reproducible provider versions
+
+# Credentials & Secrets
+*-key.json
+*service-account*.json
+*credentials*.json
+.env
+.env.*
+*.pem
+*.key
+kubeconfig
+kubeconfig.*
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
