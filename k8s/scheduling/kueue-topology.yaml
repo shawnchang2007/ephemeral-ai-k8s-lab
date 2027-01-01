@@ -1,0 +1,9 @@
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: Topology
+metadata:
+  name: lab-topology
+spec:
+  levels:
+    - nodeLabel: lab.kueue.x-k8s.io/topology-block
+    - nodeLabel: lab.kueue.x-k8s.io/topology-rack
+    - nodeLabel: kubernetes.io/hostname

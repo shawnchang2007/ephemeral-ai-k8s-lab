@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ollama-inference
+  namespace: ai-lab
+  labels:
+    app: ollama-inference
+    tier: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama-inference
+  template:
+    metadata:
+      labels:
+        app: ollama-inference
+        tier: ai
+    spec:
+      # Bidirectional hard isolation: tolerate the AI taint AND require the AI node label.
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: ai
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: workload
+                    operator: In
+                    values:
+                      - ai
+      containers:
+        - name: ollama
+          image: ollama/ollama:latest
+          ports:
+            - containerPort: 11434
+          env:
+            - name: OLLAMA_HOST
+              value: 0.0.0.0:11434
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 1500m
+              # Lower to 256Mi to reproduce Case 1 (OOMKilled / Exit Code 137) on model load.
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama-inference
+  namespace: ai-lab
+spec:
+  # ClusterIP avoids Cloud LoadBalancer fees; use `kubectl port-forward` for testing.
+  type: ClusterIP
+  selector:
+    app: ollama-inference
+  ports:
+    - port: 11434
+      targetPort: 11434

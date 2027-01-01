@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: team-a-reclaim-
+  namespace: team-a
+  labels:
+    kueue.x-k8s.io/queue-name: team-a-queue
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: busybox:1.36
+          command: ["sh", "-c", "echo Team A reclaim job running on $(hostname); sleep 120"]
+          resources:
+            requests:
+              cpu: 800m
+              memory: 1Gi
+            limits:
+              cpu: 800m
+              memory: 1Gi

@@ -1,0 +1,15 @@
+project_id   = "your-gcp-project-id"
+region       = "us-central1"
+zone         = "us-central1-a"
+cluster_name = "ephemeral-ai-k8s-lab"
+
+# FinOps defaults: Spot VMs + 30GB pd-standard disks
+use_spot     = true
+disk_size_gb = 30
+disk_type    = "pd-standard"
+
+web_machine_type = "e2-standard-2"
+web_node_count   = 1
+
+ai_machine_type = "e2-standard-2"
+ai_node_count   = 2
